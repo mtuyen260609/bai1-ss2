@@ -1,0 +1,14 @@
+HƯỚNG DẪN CƠ BẢN - BÀI 1
+
+1) Lỗi
+- Hàm getHotProducts trả về String (products.toString()).
+- Dữ liệu đó không phải JSON hợp lệ để client parse.
+
+2) Cách sửa
+- Trả về trực tiếp List<Product> để Spring Boot tự động convert sang JSON.
+- Đặt base path bằng @RequestMapping("/api/v1/products").
+- Endpoint GET cho sản phẩm hot: /api/v1/products/hot
+
+3) Cách gọi thử
+- Method: GET
+- URL: http://localhost:8080/api/v1/products/hot
